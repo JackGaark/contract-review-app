@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contract Review</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 14l2 2 4-4"/></svg>
+      </span>
+      <h1>Contract Review</h1>
+    </div>
+    <button type="button" id="upload" class="outline">Upload contract</button>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="contract-heading">
+      <div class="panel-header">
+        <span class="badge">PDF</span>
+        <h2 id="contract-heading">Contract</h2>
+        <span id="file-name" class="file-name"></span>
+        <button type="button" id="replace" class="secondary" hidden>Replace</button>
+      </div>
+
+      <label id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept=".pdf,application/pdf" class="visually-hidden">
+        <strong>Drop a PDF contract here</strong>
+        <span>or click to choose a file</span>
+        <span id="error" class="error" role="alert"></span>
+      </label>
+
+      <iframe id="viewer" title="Uploaded contract" hidden></iframe>
+    </section>
+
+    <section class="panel" aria-labelledby="chat-heading">
+      <div class="panel-header">
+        <h2 id="chat-heading">Ask about this contract</h2>
+      </div>
+
+      <div id="messages" class="messages" role="log" aria-live="polite">
+        <p id="empty" class="empty">Ask a question about your contract.</p>
+      </div>
+
+      <form id="chat-form" class="chat-form">
+        <input type="text" id="chat-input" placeholder="Type a question…" aria-label="Question" autocomplete="off">
+        <button type="submit" id="send" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
