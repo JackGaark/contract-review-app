@@ -1,5 +1,5 @@
-// Paste your webhook URL between the quotes.
-const WEBHOOK_URL = "https://jackgaarkeuken.app.n8n.cloud/webhook-test/618dcfd8-57d6-4a4d-8c02-a5bff5529834";
+// The webhook URL comes from config.js (kept out of Git). See config.example.js.
+const WEBHOOK_URL = window.APP_CONFIG?.WEBHOOK_URL ?? "";
 
 const $ = (id) => document.getElementById(id);
 
@@ -88,7 +88,7 @@ function showAnswer(el, { response, citation, reasoning }) {
 
 async function askWebhook(file, message) {
   if (!/^https?:\/\//i.test(WEBHOOK_URL)) {
-    throw new Error("No webhook URL is set. Add it at the top of app.js.");
+    throw new Error("No webhook URL is set. Copy config.example.js to config.js and add your URL.");
   }
   const body = new FormData();
   body.append("file", file, file.name);
